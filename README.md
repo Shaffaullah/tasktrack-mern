@@ -92,8 +92,8 @@ tasktrack-mern/
 
 ### 1. Clone the repository
 ```bash
-git clone <your-public-github-repo-url>
-cd <your-repo-folder>
+git clone https://github.com/Shaffaullah/tasktrack-mern.git
+cd tasktrack-mern
 ```
 
 ### 2. Create `server/.env`
