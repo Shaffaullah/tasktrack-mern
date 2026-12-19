@@ -150,7 +150,7 @@ async function updateTask(req, res, next) {
     const updatedTask = await Task.findByIdAndUpdate(
       req.params.id,
       updates,
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     );
 
     if (!updatedTask) {
