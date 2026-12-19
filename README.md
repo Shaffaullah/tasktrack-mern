@@ -26,7 +26,7 @@ As a college student, I usually end up writing assignments, project work, and st
 ## Project Structure
 
 ```text
-Project-software/
+tasktrack-mern/
 ├── client/                     # React frontend (Vite)
 │   ├── src/
 │   │   ├── components/
