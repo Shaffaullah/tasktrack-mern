@@ -1,0 +1,16 @@
+# Ignore installed npm dependency folders
+node_modules/
+
+# Ignore local environment secret files
+server/.env
+client/.env
+.env
+
+# Ignore production build output
+client/dist/
+
+# Ignore OS metadata and log files
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
