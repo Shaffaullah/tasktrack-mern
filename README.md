@@ -14,7 +14,7 @@ As a college student, I usually end up writing assignments, project work, and st
 - Red highlight for overdue tasks
 - Search by title or description, plus dropdown filters for status, priority, and category
 - Top summary cards for Total, Pending, In Progress, and Completed counts with a progress bar
-- Input validation on both the React form and the Express backend, plus a badge in the navbar showing whether the backend and MongoDB are connected
+- Input validation on both the React form and the Express backend, a live character counter under the Description box (`0 / 500 characters`), and a badge in the navbar showing whether the backend and MongoDB are connected
 
 ## Tech Stack
 - MongoDB and Mongoose for storing tasks and validating fields (`server/models/Task.js`)
@@ -189,3 +189,9 @@ I installed and used the [Code0 (CodeZero) VS Code Extension](https://marketplac
 - **How Code0 helped:** Code0 added a new test case (`"escapes regex characters in search and rejects non-boolean alarmEnabled"`) that inserts `"Practice C++"`, calls `/api/tasks?search=` with `encodeURIComponent("C++")`, and posts `{ alarmEnabled: "true" }` to confirm the exact validation error message (`"Alarm enabled must be true or false."`).
 - **What I independently verified:** I ran `npm.cmd test` inside `server/` and confirmed all 10 out of 10 tests passed against `tasktrack_test`. Also checked `npm.cmd run build` inside `client/` passed cleanly.
 - **Outcome:** Better backend test coverage for regex search safety and boolean input validation.
+
+### Activity 4: Adding a Live Description Character Counter (`client/src/components/TaskForm.jsx`)
+- **What I used Code0 for:** I asked Code0 to add a live character counter (`0 / 500 characters`) directly under the Description textarea in `client/src/components/TaskForm.jsx` using the existing `muted-text` style.
+- **How Code0 helped:** Code0 inserted `<p className="muted-text" aria-live="polite">{formData.description.length} / 500 characters</p>` right under the textarea (lines 145 to 147), so the count updates while typing and when editing an existing task. When Code0 tried to run `vite build` inside its own runner, it hit an `Access is denied` error reading `../../../`.
+- **What I independently verified:** I checked lines 145 to 147 in `TaskForm.jsx` and ran `npm.cmd run build` myself in PowerShell inside `client/`, which built cleanly in `364ms` with zero errors (and `npm.cmd test` in `server/` still passed `10 / 10`).
+- **Outcome:** Small accessibility-friendly UI improvement added without changing form validation or layout.

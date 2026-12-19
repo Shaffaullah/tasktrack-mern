@@ -142,6 +142,9 @@ export default function TaskForm({ onSubmit, editingTask, onCancelEdit, submitti
             placeholder="Optional notes, chapters, or steps..."
             maxLength={500}
           />
+          <p className="muted-text" aria-live="polite">
+            {formData.description.length} / 500 characters
+          </p>
         </div>
 
         <div className="form-row">
