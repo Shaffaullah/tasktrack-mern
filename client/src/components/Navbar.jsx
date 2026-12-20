@@ -1,4 +1,3 @@
-// Top header bar showing the app name and live backend/MongoDB connection status
 export default function Navbar({ apiStatus }) {
   const isHealthy = apiStatus === "connected";
 

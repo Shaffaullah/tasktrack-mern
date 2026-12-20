@@ -1,4 +1,3 @@
-// Summary cards for task counts and an overall completion progress bar
 export default function StatsBar({ stats }) {
   const cards = [
     { label: "Total Tasks", value: stats.total, className: "stat-total" },

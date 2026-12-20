@@ -1,4 +1,3 @@
-// Search input and filter dropdowns displayed above the task list
 export default function FilterBar({ filters, onFilterChange, onReset }) {
   const hasActiveFilters = Boolean(
     filters.search || filters.status || filters.priority || filters.category

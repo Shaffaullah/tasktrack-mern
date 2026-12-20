@@ -1,11 +1,9 @@
-// Handle requests to routes that do not exist
 function notFound(req, res, next) {
   const error = new Error(`Route not found: ${req.originalUrl}`);
   error.statusCode = 404;
   next(error);
 }
 
-// Central error handler so every error returns clean JSON
 function errorHandler(err, req, res, next) {
   // Handle invalid JSON syntax in the request body
   if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
@@ -15,7 +13,6 @@ function errorHandler(err, req, res, next) {
     });
   }
 
-  // Handle Mongoose schema validation errors
   if (err.name === "ValidationError") {
     const errors = Object.values(err.errors).map((item) => item.message);
     return res.status(400).json({
@@ -25,7 +22,6 @@ function errorHandler(err, req, res, next) {
     });
   }
 
-  // Handle Mongoose invalid ID / type casting errors
   if (err.name === "CastError") {
     return res.status(400).json({
       success: false,

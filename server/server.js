@@ -4,7 +4,6 @@ const connectDB = require("./config/db");
 
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB first, then start listening for requests
 async function startServer() {
   try {
     await connectDB();

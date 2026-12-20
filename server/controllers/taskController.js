@@ -5,7 +5,6 @@ function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-// GET /api/tasks - get all tasks, or filter by status, priority, category, or search text
 async function getTasks(req, res, next) {
   try {
     const filter = {};
@@ -28,7 +27,6 @@ async function getTasks(req, res, next) {
       filter.$or = [{ title: searchRegex }, { description: searchRegex }];
     }
 
-    // Sort newest tasks first
     const tasks = await Task.find(filter).sort({ createdAt: -1 });
 
     return res.status(200).json({
@@ -41,7 +39,6 @@ async function getTasks(req, res, next) {
   }
 }
 
-// GET /api/tasks/stats - count total, pending, in-progress, and completed tasks
 async function getTaskStats(req, res, next) {
   try {
     const tasks = await Task.find({}, { status: 1 });
@@ -66,7 +63,6 @@ async function getTaskStats(req, res, next) {
   }
 }
 
-// GET /api/tasks/:id - get one task by ID
 async function getTaskById(req, res, next) {
   try {
     const task = await Task.findById(req.params.id);
@@ -87,7 +83,6 @@ async function getTaskById(req, res, next) {
   }
 }
 
-// POST /api/tasks - create a new task
 async function createTask(req, res, next) {
   try {
     const { title, description, category, priority, status, dueDate, alarmEnabled } = req.body;
@@ -122,7 +117,6 @@ async function createTask(req, res, next) {
   }
 }
 
-// PUT /api/tasks/:id - update an existing task
 async function updateTask(req, res, next) {
   try {
     const { title, description, category, priority, status, dueDate, alarmEnabled } = req.body;
@@ -170,7 +164,6 @@ async function updateTask(req, res, next) {
   }
 }
 
-// DELETE /api/tasks/:id - delete a task
 async function deleteTask(req, res, next) {
   try {
     const deletedTask = await Task.findByIdAndDelete(req.params.id);

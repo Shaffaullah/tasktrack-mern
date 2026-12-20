@@ -1,6 +1,5 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
 
-// Helper function to send HTTP requests to our Express backend
 async function request(endpoint, options) {
   const fetchOptions = options || {};
   const headers = {
@@ -50,7 +49,6 @@ export async function checkHealth() {
   return request("/health");
 }
 
-// Build query string from active filters and fetch matching tasks
 export async function fetchTasks(filters) {
   const activeFilters = filters || {};
   const params = new URLSearchParams();

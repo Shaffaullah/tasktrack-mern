@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 const { TASK_CATEGORIES, TASK_PRIORITIES, TASK_STATUSES } = require("../models/Task");
 
-// Check that the :id parameter in the URL is a valid MongoDB ObjectId
 function validateTaskId(req, res, next) {
   if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
     return res.status(400).json({
@@ -12,7 +11,6 @@ function validateTaskId(req, res, next) {
   return next();
 }
 
-// Validate task fields sent from the frontend before saving or updating
 function validateTaskBody(req, res, next) {
   const errors = [];
   const body = req.body || {};

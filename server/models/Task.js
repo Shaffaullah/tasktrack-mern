@@ -1,11 +1,9 @@
 const mongoose = require("mongoose");
 
-// Allowed dropdown values for task fields
 const TASK_CATEGORIES = ["Study", "Work", "Project", "Personal"];
 const TASK_PRIORITIES = ["Low", "Medium", "High"];
 const TASK_STATUSES = ["Pending", "In Progress", "Completed"];
 
-// Define how each task document looks in MongoDB
 const taskSchema = new mongoose.Schema(
   {
     title: {
@@ -55,7 +53,6 @@ const taskSchema = new mongoose.Schema(
     }
   },
   {
-    // Automatically adds createdAt and updatedAt fields
     timestamps: true
   }
 );

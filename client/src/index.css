@@ -1,633 +1,625 @@
-/*
- * FILE ROLE: index.css (Global Stylesheet for the React Frontend)
- * ---------------------------------------------------------------
- * Controls layout, colors, cards, badges, buttons, alarm banner highlights,
- * and mobile/tablet responsiveness using CSS Grid and Flexbox.
- * Imported once inside client/src/main.jsx so every React component shares these classes.
- */
-
-* { /* Universal selector: applies to every HTML element */
-  box-sizing: border-box; /* Includes padding and border inside width/height so layouts never overflow */
-} /* End of universal reset */
-
-body { /* Styles the main webpage background and default typography */
-  margin: 0; /* Removes default 8px browser body margin */
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* Uses Inter font loaded in index.html with clean system fallbacks */
-  background-color: #f4f7fb; /* Soft light slate page background */
-  color: #0f172a; /* High-contrast dark navy text color */
-  line-height: 1.5; /* Comfortable vertical spacing between lines of text */
-} /* End of body styles */
-
-/* --- Top Navbar (Navbar.jsx) --- */
-.navbar { /* Top white header bar */
-  background: #ffffff; /* White background */
-  border-bottom: 1px solid #e2e8f0; /* Subtle bottom divider line */
-  padding: 14px 20px; /* Vertical and horizontal inner padding */
-} /* End of .navbar */
-
-.navbar-inner { /* Centers header content to align with main dashboard */
-  max-width: 1160px; /* Caps max width on wide monitors */
-  margin: 0 auto; /* Centers container horizontally */
-  display: flex; /* Places brand on left and status pill on right */
-  align-items: center; /* Vertically centers header items */
-  justify-content: space-between; /* Pushes brand left and pill right */
-  gap: 16px; /* Space between items if wrapped */
-  flex-wrap: wrap; /* Allows clean wrapping on narrow phone screens */
-} /* End of .navbar-inner */
-
-.brand-group { /* Groups checkmark icon and TaskTrack title */
-  display: flex; /* Aligns icon and title side by side */
-  align-items: center; /* Vertically aligns icon with text */
-  gap: 12px; /* Space between icon and title */
-} /* End of .brand-group */
-
-.brand-icon { /* Blue rounded square checkmark logo */
-  width: 40px; /* Icon width */
-  height: 40px; /* Icon height */
-  border-radius: 10px; /* Rounded square corners */
-  background: #2563eb; /* Primary blue fill */
-  color: #ffffff; /* White checkmark */
-  display: grid; /* Enables easy dead-center alignment */
-  place-items: center; /* Centers checkmark horizontally and vertically */
-  font-weight: 700; /* Bold glyph */
-  font-size: 1.2rem; /* Slightly enlarged checkmark */
-} /* End of .brand-icon */
-
-.brand-title { /* Main "TaskTrack" heading */
-  margin: 0; /* Removes default h1 margins */
-  font-size: 1.25rem; /* Clear brand size */
-  font-weight: 700; /* Bold heading */
-} /* End of .brand-title */
-
-.brand-subtitle { /* Tagline beneath "TaskTrack" */
-  margin: 0; /* Removes default paragraph margin */
-  font-size: 0.85rem; /* Smaller subtitle size */
-  color: #64748b; /* Muted gray text */
-} /* End of .brand-subtitle */
-
-.status-pill { /* Rounded pill displaying live /api/health MongoDB status */
-  display: inline-flex; /* Keeps dot and text on one line */
-  align-items: center; /* Vertically centers dot with text */
-  gap: 8px; /* Space between dot and text */
-  padding: 6px 12px; /* Pill padding */
-  border-radius: 999px; /* Full capsule shape */
-  font-size: 0.82rem; /* Compact text */
-  font-weight: 600; /* Semi-bold status label */
-} /* End of .status-pill */
-
-.status-ok { /* Applied when backend & MongoDB report connected */
-  background: #dcfce7; /* Soft green background */
-  color: #166534; /* Dark green text */
-} /* End of .status-ok */
-
-.status-warn { /* Applied when backend is offline or MongoDB disconnected */
-  background: #fee2e2; /* Soft red background */
-  color: #991b1b; /* Dark red text */
-} /* End of .status-warn */
-
-.status-dot { /* Small colored circle inside status pill */
-  width: 8px; /* Dot width */
-  height: 8px; /* Dot height */
-  border-radius: 50%; /* Makes a circle */
-  background: currentColor; /* Automatically inherits green or red from parent pill */
-} /* End of .status-dot */
-
-/* --- Main Dashboard Container --- */
-.main-container { /* Wraps StatsBar, banners, TaskForm, FilterBar, and TaskList */
-  max-width: 1160px; /* Matches navbar width */
-  margin: 24px auto; /* Top spacing + horizontal centering */
-  padding: 0 20px 40px; /* Side and bottom spacing */
-} /* End of .main-container */
-
-.card { /* Reusable white card style shared across forms, filters, and task items */
-  background: #ffffff; /* Clean white surface */
-  border: 1px solid #e2e8f0; /* Light slate border */
-  border-radius: 12px; /* Rounded corners */
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06); /* Soft elevation shadow */
-} /* End of .card */
-
-/* --- Stats Section (StatsBar.jsx) --- */
-.stats-section { /* Stacks 4 metric cards above the progress bar card */
-  display: grid; /* Enables vertical grid gap */
-  gap: 14px; /* Space between stat cards and progress bar */
-  margin-bottom: 20px; /* Space below stats section */
-} /* End of .stats-section */
-
-.stats-grid { /* 4-column desktop row for Total, Pending, In Progress, Completed */
-  display: grid; /* CSS Grid layout */
-  grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4 equal columns */
-  gap: 14px; /* Gap between cards */
-} /* End of .stats-grid */
-
-.stat-card { /* Individual metric card */
-  background: #ffffff; /* White background */
-  border: 1px solid #e2e8f0; /* Subtle border */
-  border-top: 4px solid #2563eb; /* Colored accent bar along top edge */
-  border-radius: 12px; /* Rounded corners */
-  padding: 14px 16px; /* Inner padding */
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06); /* Soft shadow */
-  display: flex; /* Stacks label over number */
-  flex-direction: column; /* Vertical flex layout */
-  gap: 4px; /* Small spacing between label and number */
-} /* End of .stat-card */
-
-.stat-pending { /* Amber top bar for Pending count */
-  border-top-color: #d97706; /* Amber accent */
-} /* End of .stat-pending */
-
-.stat-progress { /* Blue top bar for In Progress count */
-  border-top-color: #2563eb; /* Blue accent */
-} /* End of .stat-progress */
-
-.stat-completed { /* Green top bar for Completed count */
-  border-top-color: #16a34a; /* Green accent */
-} /* End of .stat-completed */
-
-.stat-label { /* Small gray metric title */
-  font-size: 0.82rem; /* Compact label */
-  color: #64748b; /* Slate gray */
-  font-weight: 500; /* Medium weight */
-} /* End of .stat-label */
-
-.stat-value { /* Large bold metric number */
-  font-size: 1.65rem; /* Prominent size */
-  font-weight: 700; /* Bold weight */
-} /* End of .stat-value */
-
-.progress-card { /* Card containing the overall completion progress bar */
-  background: #ffffff; /* White background */
-  border: 1px solid #e2e8f0; /* Light border */
-  border-radius: 12px; /* Rounded corners */
-  padding: 14px 16px; /* Inner padding */
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06); /* Soft shadow */
-} /* End of .progress-card */
-
-.progress-header { /* Aligns "Overall Completion Progress" left and "%" right */
-  display: flex; /* Horizontal flexbox */
-  justify-content: space-between; /* Spread to edges */
-  font-size: 0.9rem; /* Clear readable text */
-  margin-bottom: 8px; /* Space above bar track */
-} /* End of .progress-header */
-
-.progress-track { /* Light gray background bar */
-  height: 10px; /* Bar height */
-  background: #e2e8f0; /* Unfilled track color */
-  border-radius: 999px; /* Rounded bar ends */
-  overflow: hidden; /* Clips inner gradient cleanly */
-} /* End of .progress-track */
-
-.progress-fill { /* Filled portion whose inline width is set to stats.completionRate + "%" */
-  height: 100%; /* Full height of track */
-  background: linear-gradient(90deg, #2563eb, #16a34a); /* Blue-to-green gradient */
-  transition: width 0.25s ease; /* Smooth animation whenever a task is completed */
-} /* End of .progress-fill */
-
-/* --- Alert & Ringing Alarm Banners (App.jsx) --- */
-.alert { /* Shared banner styling for error and success messages */
-  display: flex; /* Places message left and close button right */
-  align-items: center; /* Vertically centers items */
-  justify-content: space-between; /* Spreads to opposite edges */
-  padding: 12px 16px; /* Banner padding */
-  border-radius: 12px; /* Rounded corners */
-  margin-bottom: 16px; /* Space below banner */
-  font-size: 0.92rem; /* Clear font size */
-  font-weight: 500; /* Medium emphasis */
-} /* End of .alert */
-
-.alert-error { /* Red error banner */
-  background: #fef2f2; /* Soft red background */
-  border: 1px solid #fecaca; /* Light red border */
-  color: #991b1b; /* Dark red text */
-} /* End of .alert-error */
-
-.alert-success { /* Green confirmation banner */
-  background: #f0fdf4; /* Soft green background */
-  border: 1px solid #bbf7d0; /* Light green border */
-  color: #166534; /* Dark green text */
-} /* End of .alert-success */
-
-.alert-close { /* Dismiss "×" button inside banners */
-  background: transparent; /* No background */
-  border: none; /* No border */
-  color: inherit; /* Matches banner text color */
-  font-size: 1.25rem; /* Large clickable icon */
-  cursor: pointer; /* Pointer cursor */
-  line-height: 1; /* Compact vertical height */
-} /* End of .alert-close */
-
-.alarm-banner { /* Urgent red banner displayed when a task's due time arrives */
-  background: #fef2f2; /* Soft red tint */
-  border: 2px solid #ef4444; /* Strong red border */
-  border-radius: 12px; /* Rounded corners */
-  padding: 14px 16px; /* Inner padding */
-  margin-bottom: 16px; /* Space below banner */
-  color: #7f1d1d; /* Deep red text */
-} /* End of .alarm-banner */
-
-.alarm-banner-list { /* Stacks multiple simultaneously ringing tasks */
-  display: grid; /* Vertical grid */
-  gap: 10px; /* Space between rows */
-} /* End of .alarm-banner-list */
-
-.alarm-banner-item { /* One ringing task row */
-  display: flex; /* Title left, buttons right */
-  align-items: center; /* Vertically centered */
-  justify-content: space-between; /* Spread apart */
-  gap: 12px; /* Gap when wrapping */
-  flex-wrap: wrap; /* Responsive wrap */
-} /* End of .alarm-banner-item */
-
-.alarm-banner-actions { /* Container for Stop Alarm and Complete Task buttons */
-  display: flex; /* Side-by-side buttons */
-  gap: 8px; /* Space between buttons */
-  flex-wrap: wrap; /* Wrap if screen is narrow */
-} /* End of .alarm-banner-actions */
-
-/* --- Two-Column Workspace & Form Sidebar (TaskForm.jsx) --- */
-.workspace-grid { /* Splits desktop view into 360px form sidebar + flexible task column */
-  display: grid; /* CSS Grid */
-  grid-template-columns: 360px minmax(0, 1fr); /* Sidebar + main column */
-  gap: 20px; /* Gap between columns */
-  align-items: start; /* Prevents form card from stretching vertically */
-} /* End of .workspace-grid */
-
-.form-card { /* Left sidebar card containing Add/Edit form */
-  padding: 20px; /* Inner spacing */
-  position: sticky; /* Keeps form visible while scrolling long task lists */
-  top: 20px; /* Sticks 20px from top of browser window */
-} /* End of .form-card */
-
-.card-header h2 { /* "Add New Task" / "Edit Task" title */
-  margin: 0 0 4px; /* Small bottom spacing */
-  font-size: 1.15rem; /* Clear heading size */
-} /* End of .card-header h2 */
-
-.muted-text { /* Reusable muted helper text */
-  margin: 0; /* Removes default margin */
-  color: #64748b; /* Muted gray */
-  font-size: 0.86rem; /* Slightly smaller text */
-} /* End of .muted-text */
-
-.inline-error { /* Client-side validation error box inside TaskForm */
-  margin-top: 12px; /* Space above box */
-  padding: 10px 12px; /* Inner spacing */
-  background: #fef2f2; /* Light red fill */
-  border: 1px solid #fecaca; /* Light red border */
-  color: #991b1b; /* Dark red text */
-  border-radius: 8px; /* Rounded corners */
-  font-size: 0.86rem; /* Readable alert size */
-} /* End of .inline-error */
-
-.task-form { /* Vertical stack of form fields */
-  display: grid; /* Grid spacing */
-  gap: 14px; /* Space between inputs */
-  margin-top: 16px; /* Space below header */
-} /* End of .task-form */
-
-.form-group { /* One label + input vertical wrapper */
-  display: flex; /* Flexbox */
-  flex-direction: column; /* Label on top of input */
-  gap: 6px; /* Space between label and input */
-} /* End of .form-group */
-
-.form-group label, .filter-field label { /* Form and filter labels */
-  font-size: 0.84rem; /* Compact label */
-  font-weight: 600; /* Semi-bold label */
-  color: #0f172a; /* Dark text */
-} /* End of label styles */
-
-.form-group input, .form-group textarea, .form-group select, .filter-field input, .filter-field select { /* Shared styling for all inputs and dropdowns */
-  width: 100%; /* Full column width */
-  padding: 9px 11px; /* Comfortable typing area */
-  border: 1px solid #cbd5e1; /* Neutral gray border */
-  border-radius: 8px; /* Rounded corners */
-  font: inherit; /* Matches Inter font */
-  font-size: 0.92rem; /* Clear input text */
-  background: #ffffff; /* White fill */
-  color: #0f172a; /* Dark input text */
-} /* End of shared input styles */
-
-.form-group input:focus, .form-group textarea:focus, .form-group select:focus, .filter-field input:focus, .filter-field select:focus { /* Highlight active focused input */
-  outline: 2px solid rgba(37, 99, 235, 0.25); /* Soft blue focus ring */
-  border-color: #2563eb; /* Blue border */
-} /* End of focus styles */
-
-.form-row { /* Places two inputs (e.g., Category & Priority) side by side */
-  display: grid; /* 2-column grid */
-  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 equal halves */
-  gap: 12px; /* Space between columns */
-} /* End of .form-row */
-
-.alarm-controls-row { /* Aligns "Enable alarm sound" checkbox and "Test Sound" button */
-  display: flex; /* Side-by-side layout */
-  align-items: center; /* Vertically centered */
-  justify-content: space-between; /* Checkbox left, button right */
-  gap: 10px; /* Spacing when wrapping */
-  flex-wrap: wrap; /* Allows wrapping on tight screens */
-} /* End of .alarm-controls-row */
-
-.checkbox-label { /* Inline checkbox + label text */
-  display: inline-flex; /* Keeps checkbox next to label */
-  align-items: center; /* Vertically centered */
-  gap: 8px; /* Gap between box and text */
-  font-size: 0.86rem; /* Readable label */
-  font-weight: 500; /* Medium weight */
-  color: #334155; /* Slate text */
-  cursor: pointer; /* Pointer cursor */
-} /* End of .checkbox-label */
-
-.form-actions { /* Row holding Add/Save and Cancel buttons */
-  display: flex; /* Side-by-side buttons */
-  gap: 10px; /* Space between buttons */
-  margin-top: 4px; /* Small top spacing */
-} /* End of .form-actions */
-
-/* --- Buttons --- */
-.btn { /* Base button class shared by all buttons */
-  border: 1px solid transparent; /* Consistent sizing across outlined and filled buttons */
-  border-radius: 8px; /* Rounded corners */
-  padding: 9px 14px; /* Comfortable click area */
-  font: inherit; /* Matches page font */
-  font-size: 0.9rem; /* Clear button label */
-  font-weight: 600; /* Semi-bold label */
-  cursor: pointer; /* Hand pointer cursor */
-  transition: background-color 0.15s ease, border-color 0.15s ease; /* Smooth hover animation */
-} /* End of .btn */
-
-.btn:disabled { /* Visual state while saving to API */
-  opacity: 0.6; /* Faded appearance */
-  cursor: not-allowed; /* Blocked cursor */
-} /* End of .btn:disabled */
-
-.btn-sm { /* Smaller compact button used on task cards */
-  padding: 6px 10px; /* Tighter padding */
-  font-size: 0.82rem; /* Compact label */
-} /* End of .btn-sm */
-
-.btn-primary { /* Primary blue action button */
-  background: #2563eb; /* Blue fill */
-  color: #ffffff; /* White text */
-  flex: 1; /* Expands to fill available width in form */
-} /* End of .btn-primary */
-
-.btn-primary:hover:not(:disabled) { /* Hover state for primary button */
-  background: #1d4ed8; /* Deeper blue */
-} /* End of .btn-primary:hover */
-
-.btn-secondary { /* Neutral gray button for Edit, Cancel, and Test Sound */
-  background: #f1f5f9; /* Light gray fill */
-  color: #0f172a; /* Dark text */
-  border-color: #cbd5e1; /* Gray border */
-} /* End of .btn-secondary */
-
-.btn-secondary:hover:not(:disabled) { /* Hover state for secondary button */
-  background: #e2e8f0; /* Slightly darker gray */
-} /* End of .btn-secondary:hover */
-
-.btn-outline { /* Soft blue button for Start Task / Mark Completed / Reopen */
-  background: #eff6ff; /* Very light blue fill */
-  color: #1d4ed8; /* Blue text */
-  border-color: #bfdbfe; /* Soft blue border */
-} /* End of .btn-outline */
-
-.btn-outline:hover:not(:disabled) { /* Hover state for outline button */
-  background: #dbeafe; /* Deeper light blue */
-} /* End of .btn-outline:hover */
-
-.btn-warning { /* Amber button used for "Stop Alarm" */
-  background: #fef3c7; /* Soft amber fill */
-  color: #92400e; /* Deep amber text */
-  border-color: #fcd34d; /* Amber border */
-} /* End of .btn-warning */
-
-.btn-warning:hover:not(:disabled) { /* Hover state for Stop Alarm button */
-  background: #fde68a; /* Stronger amber tint */
-} /* End of .btn-warning:hover */
-
-.btn-danger { /* Red button used for "Delete" */
-  background: #fef2f2; /* Soft red fill */
-  color: #dc2626; /* Red text */
-  border-color: #fecaca; /* Light red border */
-} /* End of .btn-danger */
-
-.btn-danger:hover:not(:disabled) { /* Hover state for Delete button */
-  background: #fee2e2; /* Stronger soft red */
-} /* End of .btn-danger:hover */
-
-.btn-ghost { /* Link-like transparent button for "Reset Filters" */
-  background: transparent; /* Transparent background */
-  color: #2563eb; /* Blue text */
-} /* End of .btn-ghost */
-
-/* --- Filter Bar & Task Cards (FilterBar.jsx, TaskList.jsx, TaskCard.jsx) --- */
-.tasks-column { /* Right-hand column stacking FilterBar and TaskList */
-  display: grid; /* Grid layout */
-  gap: 16px; /* Space between filter bar and cards */
-} /* End of .tasks-column */
-
-.filter-bar { /* Inner spacing for filter bar card */
-  padding: 16px; /* Comfortable padding */
-} /* End of .filter-bar */
-
-.filter-grid { /* 4-column desktop row giving Search slightly more width */
-  display: grid; /* CSS Grid */
-  grid-template-columns: 1.5fr 1fr 1fr 1fr; /* Search + 3 dropdowns */
-  gap: 12px; /* Space between controls */
-} /* End of .filter-grid */
-
-.filter-field { /* Vertical label + control wrapper */
-  display: flex; /* Flexbox */
-  flex-direction: column; /* Label over input */
-  gap: 6px; /* Gap */
-} /* End of .filter-field */
-
-.filter-footer { /* Right-aligned container for Reset Filters button */
-  margin-top: 10px; /* Top spacing */
-  display: flex; /* Flex layout */
-  justify-content: flex-end; /* Push button right */
-} /* End of .filter-footer */
-
-.task-list { /* Vertical stack of TaskCards */
-  display: grid; /* Grid layout */
-  gap: 14px; /* Space between cards */
-} /* End of .task-list */
-
-.task-card { /* Individual task card padding and transition */
-  padding: 16px 18px; /* Inner card padding */
-  transition: border-color 0.15s ease; /* Smooth highlight transition */
-} /* End of .task-card */
-
-.task-done { /* Softer background for completed tasks */
-  background: #fafafa; /* Off-white fill */
-} /* End of .task-done */
-
-.task-done .task-title { /* Crosses out completed task titles */
-  text-decoration: line-through; /* Strike-through text */
-  color: #64748b; /* Muted gray */
-} /* End of completed title */
-
-.task-editing { /* Blue glow around the card currently being edited in TaskForm */
-  border-color: #2563eb; /* Blue border */
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15); /* Soft blue outer glow */
-} /* End of .task-editing */
-
-.task-ringing { /* Red glow around a card whose alarm is actively ringing */
-  border-color: #ef4444; /* Bright red border */
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2); /* Soft red outer glow */
-} /* End of .task-ringing */
-
-.task-card-top { /* Top flex row: title left, metadata badges right */
-  display: flex; /* Flexbox */
-  justify-content: space-between; /* Spread apart */
-  align-items: flex-start; /* Align to top edge */
-  gap: 12px; /* Gap */
-  flex-wrap: wrap; /* Wrap cleanly on narrow screens */
-} /* End of .task-card-top */
-
-.task-title { /* Task card title text */
-  margin: 0; /* Remove default h3 margin */
-  font-size: 1.05rem; /* Clear heading size */
-  font-weight: 600; /* Semi-bold */
-} /* End of .task-title */
-
-.badge-group { /* Group of Status, Priority, and Category pills */
-  display: flex; /* Inline layout */
-  gap: 6px; /* Small spacing between badges */
-  flex-wrap: wrap; /* Wrap if needed */
-} /* End of .badge-group */
-
-.badge { /* Base pill badge style */
-  padding: 3px 9px; /* Compact pill padding */
-  border-radius: 999px; /* Full pill shape */
-  font-size: 0.76rem; /* Small crisp text */
-  font-weight: 600; /* Semi-bold */
-} /* End of .badge */
-
-.status-pending { /* Amber badge for Pending status */
-  background: #fef3c7; /* Soft amber */
-  color: #92400e; /* Dark amber */
-} /* End of .status-pending */
-
-.status-in-progress { /* Blue badge for In Progress status */
-  background: #dbeafe; /* Soft blue */
-  color: #1e40af; /* Dark blue */
-} /* End of .status-in-progress */
-
-.status-completed { /* Green badge for Completed status */
-  background: #dcfce7; /* Soft green */
-  color: #166534; /* Dark green */
-} /* End of .status-completed */
-
-.priority-high { /* Red badge for High priority */
-  background: #fee2e2; /* Soft red */
-  color: #991b1b; /* Dark red */
-} /* End of .priority-high */
-
-.priority-medium { /* Indigo badge for Medium priority */
-  background: #e0e7ff; /* Soft indigo */
-  color: #3730a3; /* Dark indigo */
-} /* End of .priority-medium */
-
-.priority-low { /* Gray badge for Low priority */
-  background: #f1f5f9; /* Soft gray */
-  color: #475569; /* Dark slate */
-} /* End of .priority-low */
-
-.badge-category { /* Purple badge for task category */
-  background: #f3e8ff; /* Soft purple */
-  color: #6b21a8; /* Deep purple */
-} /* End of .badge-category */
-
-.task-description { /* Optional task notes paragraph */
-  margin: 10px 0 0; /* Top spacing */
-  color: #334155; /* Readable slate */
-  font-size: 0.92rem; /* Body size */
-  white-space: pre-wrap; /* Preserves user line breaks */
-} /* End of .task-description */
-
-.task-card-footer { /* Bottom row separating metadata and action buttons */
-  margin-top: 14px; /* Space above divider */
-  padding-top: 12px; /* Space below divider */
-  border-top: 1px solid #e2e8f0; /* Light separator line */
-  display: flex; /* Horizontal flexbox */
-  align-items: center; /* Vertically centered */
-  justify-content: space-between; /* Metadata left, buttons right */
-  gap: 12px; /* Gap when wrapping */
-  flex-wrap: wrap; /* Wrap cleanly on mobile */
-} /* End of .task-card-footer */
-
-.due-text { /* Due date & time label */
-  font-size: 0.84rem; /* Compact metadata size */
-  color: #64748b; /* Muted slate */
-  font-weight: 500; /* Medium weight */
-} /* End of .due-text */
-
-.due-overdue { /* Red highlight for overdue tasks */
-  color: #dc2626; /* Danger red */
-  font-weight: 600; /* Semi-bold warning */
-} /* End of .due-overdue */
-
-.task-meta { /* Keeps due date and live countdown badge neatly aligned */
-  display: flex; /* Inline layout */
-  align-items: center; /* Vertically centered */
-  gap: 10px; /* Space between due date and countdown pill */
-  flex-wrap: wrap; /* Responsive wrap */
-} /* End of .task-meta */
-
-.countdown-pill { /* Blue pill showing live "⏰ Rings in ..." countdown */
-  display: inline-flex; /* Inline pill */
-  align-items: center; /* Centered text */
-  padding: 3px 10px; /* Compact pill padding */
-  border-radius: 999px; /* Capsule shape */
-  font-size: 0.78rem; /* Small text */
-  font-weight: 600; /* Semi-bold */
-  background: #eff6ff; /* Soft blue fill */
-  color: #1d4ed8; /* Blue text */
-} /* End of .countdown-pill */
-
-.countdown-pill--ringing { /* Red pill when alarm is actively ringing */
-  background: #fee2e2; /* Soft red fill */
-  color: #b91c1c; /* Deep red text */
-} /* End of .countdown-pill--ringing */
-
-.countdown-pill--stopped { /* Gray pill when alarm was stopped early */
-  background: #f1f5f9; /* Soft gray fill */
-  color: #64748b; /* Muted gray text */
-} /* End of .countdown-pill--stopped */
-
-.task-actions { /* Horizontal button group on each task card */
-  display: flex; /* Side-by-side buttons */
-  gap: 8px; /* Space between buttons */
-  flex-wrap: wrap; /* Wrap on small phones */
-} /* End of .task-actions */
-
-.state-card { /* Loading and empty state centered card */
-  padding: 36px 20px; /* Generous vertical spacing */
-  text-align: center; /* Centered text */
-} /* End of .state-card */
-
-.state-card h3 { /* Empty state heading */
-  margin: 0 0 6px; /* Small spacing below heading */
-} /* End of .state-card h3 */
-
-/* --- Responsive Breakpoints (Tablets & Mobile Phones) --- */
-@media (max-width: 900px) { /* Applies when screen width is 900px or narrower */
-  .workspace-grid { /* Stacks Add Task sidebar above Task List */
-    grid-template-columns: 1fr; /* Single full-width column */
-  } /* End of workspace-grid tablet rule */
-  .form-card { /* Disables sticky sidebar when stacked vertically */
-    position: static; /* Normal scrolling behavior */
-  } /* End of form-card tablet rule */
-  .filter-grid { /* Switches filter bar from 4 columns to 2x2 grid */
-    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 equal columns */
-  } /* End of filter-grid tablet rule */
-} /* End of 900px media query */
-
-@media (max-width: 560px) { /* Applies on small smartphone screens */
-  .stats-grid { /* Switches 4 summary cards to a clean 2x2 grid */
-    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 columns */
-  } /* End of stats-grid phone rule */
-  .filter-grid, .form-row { /* Stacks filters and paired form fields into 1 column */
-    grid-template-columns: 1fr; /* Single full-width column */
-  } /* End of phone single-column rule */
-} /* End of 560px media query */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f4f7fb;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+/* Navbar */
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 14px 20px;
+}
+
+.navbar-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.status-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-warn {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Main Layout */
+.main-container {
+  max-width: 1160px;
+  margin: 24px auto;
+  padding: 0 20px 40px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+/* Stats & Progress */
+.stats-section {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #2563eb;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-pending {
+  border-top-color: #d97706;
+}
+
+.stat-progress {
+  border-top-color: #2563eb;
+}
+
+.stat-completed {
+  border-top-color: #16a34a;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.progress-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #16a34a);
+  transition: width 0.25s ease;
+}
+
+/* Alerts & Alarm Banner */
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.alert-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.alert-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.alarm-banner {
+  background: #fef2f2;
+  border: 2px solid #ef4444;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  color: #7f1d1d;
+}
+
+.alarm-banner-list {
+  display: grid;
+  gap: 10px;
+}
+
+.alarm-banner-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.alarm-banner-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Workspace & Form */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.form-card {
+  padding: 20px;
+  position: sticky;
+  top: 20px;
+}
+
+.card-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.muted-text {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.86rem;
+}
+
+.inline-error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
+.task-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label, .filter-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.form-group input, .form-group textarea, .form-group select, .filter-field input, .filter-field select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.92rem;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus, .filter-field input:focus, .filter-field select:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.25);
+  border-color: #2563eb;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.alarm-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+  flex: 1;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.btn-outline {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.btn-warning {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background: #fde68a;
+}
+
+.btn-danger {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #2563eb;
+}
+
+/* Filters & Task Cards */
+.tasks-column {
+  display: grid;
+  gap: 16px;
+}
+
+.filter-bar {
+  padding: 16px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.task-list {
+  display: grid;
+  gap: 14px;
+}
+
+.task-card {
+  padding: 16px 18px;
+  transition: border-color 0.15s ease;
+}
+
+.task-done {
+  background: #fafafa;
+}
+
+.task-done .task-title {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.task-editing {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.task-ringing {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+.task-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.badge-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-in-progress {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.priority-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.priority-medium {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.priority-low {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.badge-category {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+.task-description {
+  margin: 10px 0 0;
+  color: #334155;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+
+.task-card-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.due-text {
+  font-size: 0.84rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.due-overdue {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.countdown-pill--ringing {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.countdown-pill--stopped {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.state-card {
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.state-card h3 {
+  margin: 0 0 6px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-card {
+    position: static;
+  }
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filter-grid, .form-row {
+    grid-template-columns: 1fr;
+  }
+}

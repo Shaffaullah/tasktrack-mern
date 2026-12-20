@@ -11,7 +11,6 @@ const TEST_MONGODB_URI = "mongodb://127.0.0.1:27017/tasktrack_test";
 let server;
 let baseUrl;
 
-// Helper function to make API requests and parse JSON responses
 async function requestJson(path, options = {}) {
   const response = await fetch(`${baseUrl}${path}`, {
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
